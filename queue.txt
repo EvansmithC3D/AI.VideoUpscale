@@ -128,3 +128,11 @@ done|live|1080p|/mnt/jellyfin-movies/The Hunger Games (2012).mkv
 done|live|1080p|/mnt/jellyfin-movies/Blade Runner (1982).mkv
 done|live|1080p|/mnt/jellyfin-movies/Terminator 2: Judgment Day (1991).mkv
 done|live|1080p|/mnt/jellyfin-movies/Regarding Henry (1991).mkv
+done|live|1080p|/mnt/jellyfin-movies/All the President's Men (1976).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Aquaman (2018).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Miami Vice (2006).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Olympus Has Fallen (2013).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Resident Evil Afterlife (2010).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Resident Evil Extinction (2007).mkv
+pending|live|1080p|/mnt/jellyfin-movies/John Wick Chapter 2 (2017).mkv
+pending|live|1080p|/mnt/jellyfin-movies/X-Men Days of Future Past (2014).mkv
