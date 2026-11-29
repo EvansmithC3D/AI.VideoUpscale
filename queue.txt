@@ -136,7 +136,7 @@ done|live|1080p|/mnt/jellyfin-movies/Resident Evil Afterlife (2010).mkv
 done|live|1080p|/mnt/jellyfin-movies/Resident Evil Extinction (2007).mkv
 done|live|1080p|/mnt/jellyfin-movies/John Wick Chapter 2 (2017).mkv
 done|live|1080p|/mnt/jellyfin-movies/X-Men Days of Future Past (2014).mkv
-pending|live|1080p|/mnt/jellyfin-movies/8 Mile (2002).mkv
+done|live|1080p|/mnt/jellyfin-movies/8 Mile (2002).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Corrina, Corrina (1994).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Frosty the Snowman (1969).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Joy Ride (2001).mkv
