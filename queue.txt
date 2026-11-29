@@ -138,7 +138,7 @@ done|live|1080p|/mnt/jellyfin-movies/John Wick Chapter 2 (2017).mkv
 done|live|1080p|/mnt/jellyfin-movies/X-Men Days of Future Past (2014).mkv
 done|live|1080p|/mnt/jellyfin-movies/8 Mile (2002).mkv
 done|live|1080p|/mnt/jellyfin-movies/Corrina, Corrina (1994).mkv
-pending|live|1080p|/mnt/jellyfin-movies/Frosty the Snowman (1969).mkv
+done|live|1080p|/mnt/jellyfin-movies/Frosty the Snowman (1969).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Joy Ride (2001).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Lottery Ticket (2010).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Reservoir Dogs (1992).mkv
