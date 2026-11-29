@@ -142,7 +142,7 @@ done|live|1080p|/mnt/jellyfin-movies/Frosty the Snowman (1969).mkv
 done|live|1080p|/mnt/jellyfin-movies/Joy Ride (2001).mkv
 done|live|1080p|/mnt/jellyfin-movies/Lottery Ticket (2010).mkv
 done|live|1080p|/mnt/jellyfin-movies/Reservoir Dogs (1992).mkv
-pending|live|1080p|/mnt/jellyfin-movies/Rhinestone (1984).mkv
+done|live|1080p|/mnt/jellyfin-movies/Rhinestone (1984).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Sideways (2004).mkv
 pending|live|1080p|/mnt/jellyfin-movies/The Bounty Hunter (2010).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Pain & Gain (2013).mkv
