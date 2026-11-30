@@ -155,4 +155,4 @@ done|live|1080p|/mnt/jellyfin-movies/Kong Skull Island (2017).mkv
 done|live|1080p|/mnt/jellyfin-movies/Escape Plan (2013).mkv
 done|live|1080p|/mnt/jellyfin-movies/Ghostbusters (2016).mkv
 done|live|1080p|/mnt/jellyfin-movies/Abduction (2011).mkv
-pending|live|1080p|/mnt/jellyfin-movies/Sin City (2005).mkv
+error|live|1080p|/mnt/jellyfin-movies/Sin City (2005).mkv

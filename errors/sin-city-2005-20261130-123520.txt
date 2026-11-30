@@ -1,0 +1,64 @@
+File   : /mnt/jellyfin-movies/Sin City (2005).mkv
+Time   : 2026-11-30 12:35:20
+Log    : /home/evanna/upscale-sin-city-2005.log
+---
+  Frames: 7193 decoded, 7193 upscaled, 7193 encoded
+[2026-11-30 11:54:00]   Chunk 16 done in 346s (20.72 fps) — segment saved: segment_0016.hevc
+[2026-11-30 11:54:00] [Chunk 17/25] 4800s → 5100s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 7192 frames in 310.1s (23.19 fps)
+  Frames: 7192 decoded, 7192 upscaled, 7192 encoded
+[2026-11-30 11:59:15]   Chunk 17 done in 315s (22.75 fps) — segment saved: segment_0017.hevc
+[2026-11-30 11:59:15] [Chunk 18/25] 5100s → 5400s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 7194 frames in 255.1s (28.20 fps)
+  Frames: 7194 decoded, 7194 upscaled, 7194 encoded
+[2026-11-30 12:03:35]   Chunk 18 done in 260s (27.56 fps) — segment saved: segment_0018.hevc
+[2026-11-30 12:03:35] [Chunk 19/25] 5400s → 5700s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 7192 frames in 245.1s (29.34 fps)
+  Frames: 7192 decoded, 7192 upscaled, 7192 encoded
+[2026-11-30 12:07:44]   Chunk 19 done in 249s (28.76 fps) — segment saved: segment_0019.hevc
+[2026-11-30 12:07:44] [Chunk 20/25] 5700s → 6000s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 7193 frames in 252.0s (28.54 fps)
+  Frames: 7193 decoded, 7193 upscaled, 7193 encoded
+[2026-11-30 12:12:01]   Chunk 20 done in 257s (27.87 fps) — segment saved: segment_0020.hevc
+[2026-11-30 12:12:01] [Chunk 21/25] 6000s → 6300s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 7193 frames in 259.3s (27.74 fps)
+  Frames: 7193 decoded, 7193 upscaled, 7193 encoded
+[2026-11-30 12:16:25]   Chunk 21 done in 263s (27.24 fps) — segment saved: segment_0021.hevc
+[2026-11-30 12:16:25] [Chunk 22/25] 6300s → 6600s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 7193 frames in 238.2s (30.20 fps)
+  Frames: 7193 decoded, 7193 upscaled, 7193 encoded
+[2026-11-30 12:20:27]   Chunk 22 done in 242s (29.60 fps) — segment saved: segment_0022.hevc
+[2026-11-30 12:20:27] [Chunk 23/25] 6600s → 6900s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 7193 frames in 261.7s (27.49 fps)
+  Frames: 7193 decoded, 7193 upscaled, 7193 encoded
+[2026-11-30 12:24:54]   Chunk 23 done in 267s (26.83 fps) — segment saved: segment_0023.hevc
+[2026-11-30 12:24:54] [Chunk 24/25] 6900s → 7200s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 7192 frames in 227.8s (31.57 fps)
+  Frames: 7192 decoded, 7192 upscaled, 7192 encoded
+[2026-11-30 12:28:46]   Chunk 24 done in 232s (30.86 fps) — segment saved: segment_0024.hevc
+[2026-11-30 12:28:46] [Chunk 25/25] 7200s → 7440s
+  SPAN 2x (2xNomosUni_span_multijpg.safetensors, fp16): 720x480 -> 1440x960
+  Done: 5760 frames in 177.9s (32.37 fps)
+  Frames: 5760 decoded, 5760 upscaled, 5760 encoded
+[2026-11-30 12:31:48]   Chunk 25 done in 182s (31.47 fps) — segment saved: segment_0025.hevc
+
+[2026-11-30 12:31:48] [Final] Joining 25 segments + stamping per-frame timestamps...
+  Joined video: 178389 frames, 178389 timestamps
+[2026-11-30 12:32:03] [Final] Muxing video + source audio/subtitles/chapters with mkvmerge...
+[2026-11-30 12:33:37] [Final] Copying to destination...
+
+[2026-11-30 12:35:19] === Done! ===
+  Duration: 02:04:04.70, start: 0.000000, bitrate: 8352 kb/s
+  Stream #0:0: Video: hevc (Main), yuv420p(tv, bt709), 1920x1080 [SAR 1:1 DAR 16:9], 23.95 fps, 23.95 tbr, 1k tbn (default)
+  Stream #0:1(eng): Audio: dts (DTS), 48000 Hz, 5.1(side), fltp, 768 kb/s (default)
+  Stream #0:2(eng): Audio: ac3, 48000 Hz, 5.1(side), fltp, 448 kb/s
+  Stream #0:3(fre): Audio: ac3, 48000 Hz, 5.1(side), fltp, 384 kb/s
+-rw-rw-r-- 1 evanna 1001 7.3G Nov 30 12:35 /mnt/jellyfin-movies/Sin City (2005) [upscaled].mkv
