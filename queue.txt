@@ -152,7 +152,7 @@ done|live|1080p|/mnt/jellyfin-movies/G.I. Joe The Rise of Cobra (2009).mkv
 done|live|1080p|/mnt/jellyfin-movies/Super Troopers (2001).mkv
 done|live|1080p|/mnt/jellyfin-movies/Deadpool (2016).mkv
 done|live|1080p|/mnt/jellyfin-movies/Kong Skull Island (2017).mkv
-pending|live|1080p|/mnt/jellyfin-movies/Escape Plan (2013).mkv
+done|live|1080p|/mnt/jellyfin-movies/Escape Plan (2013).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Ghostbusters (2016).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Abduction (2011).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Sin City (2005).mkv
