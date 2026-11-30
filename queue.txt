@@ -149,7 +149,7 @@ done|live|1080p|/mnt/jellyfin-movies/Pain & Gain (2013).mkv
 done|live|1080p|/mnt/jellyfin-movies/Epic (2013).mkv
 done|live|1080p|/mnt/jellyfin-movies/Fantastic Beasts and Where to Find Them (2016).mkv
 done|live|1080p|/mnt/jellyfin-movies/G.I. Joe The Rise of Cobra (2009).mkv
-pending|live|1080p|/mnt/jellyfin-movies/Super Troopers (2001).mkv
+done|live|1080p|/mnt/jellyfin-movies/Super Troopers (2001).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Deadpool (2016).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Kong Skull Island (2017).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Escape Plan (2013).mkv
