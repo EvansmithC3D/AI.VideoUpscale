@@ -7,10 +7,9 @@ for one. The live 1080p shell scripts sandwich this between an ffmpeg decode
 (stdout -> here) and an ffmpeg x265 encode (here -> stdin), so no frame ever
 touches disk and the three stages run concurrently.
 
-Model: 2xNomosUni_span_multijpg (Phhofm) — SPAN architecture, trained on the
-Nomos universal dataset (real film/photography) with JPEG degradations, which
-maps well onto MPEG-2 DVD block/mosquito noise. ~2.2M params; single-image
-(no temporal state), so the shell's atadenoise postfilter still applies.
+Model: 2xLiveActionV1_SPAN (jcj83429) — SPAN architecture, trained on real film
+with video-codec compression, chroma subsampling, halos and deinterlacing damage.
+Single-image (no temporal state), so the shell's atadenoise postfilter still applies.
 
 stdout carries frame bytes only: the real stdout fd is duplicated for frames
 and fd 1 is pointed at stderr, so any stray print from torch/spandrel lands in
@@ -32,7 +31,7 @@ import time
 import numpy as np
 import torch
 
-DEFAULT_MODEL = '/usr/local/share/span-models/2xNomosUni_span_multijpg.safetensors'
+DEFAULT_MODEL = '/home/evanna/.local/share/span-models/2xLiveActionV1_SPAN.pth'
 
 
 def main():

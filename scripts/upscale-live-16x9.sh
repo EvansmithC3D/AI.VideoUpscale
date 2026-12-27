@@ -1,8 +1,8 @@
 #!/bin/bash
 # Upscale a live-action widescreen (16:9) MKV to 1080p using SPAN (PyTorch/ROCm)
-# Model: 2xNomosUni_span_multijpg — trained on real film/photography with JPEG
-# degradations (maps well to MPEG-2 DVD noise); ~15x faster than the old
-# RealESRGAN x2plus path.
+# Model: 2xLiveActionV1_SPAN — trained on real film with video-codec compression, halos
+# and deinterlacing damage. Replaced 2xNomosUni_span_multijpg in Dec 2026: same speed,
+# without its 2-7 level darkening.
 # SPAN runs on the native source frame (720x480 for NTSC DVD → 1440x960); a single
 # lanczos resize then lands the output at exactly 1920x1080 (square pixels, BT.709).
 # Usage: ./upscale-live-16x9.sh "input.mkv" "output.mkv" [chunk_minutes=5] [denoise=none|spatial|full] [postfilter=atadenoise=s=5]
@@ -63,7 +63,7 @@ esac
 OUT_W=1920
 OUT_H=1080
 SCALE=2
-SPAN_MODEL="/usr/local/share/span-models/2xNomosUni_span_multijpg.safetensors"
+SPAN_MODEL="${SPAN_MODEL:-/home/evanna/.local/share/span-models/2xLiveActionV1_SPAN.pth}"   # env override for trying other 2x models
 SPAN_PY="/home/evanna/.venvs/span-upscale/bin/python3"   # spandrel venv over the system ROCm torch
 SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
 . "$SCRIPT_DIR/lib/vfr-timing.sh"
@@ -113,12 +113,12 @@ detect_ivtc_chain() {
             # Mixed soft/hard telecine: decimate would drop real frames and
             # re-time them (see vfr_has_soft_pulldown); deinterlace only.
             echo "Telecine: repeated fields found, but soft pulldown present — IVTC skipped" >&2
-            echo "yadif=mode=0:parity=-1:deint=all,"
+            echo "yadif=mode=0:parity=-1:deint=interlaced,"
             return
         fi
         echo "fieldmatch=order=auto:combmatch=sc,yadif=mode=0:parity=-1:deint=all,decimate,"
     else
-        echo "yadif=mode=0:parity=-1:deint=all,"
+        echo "yadif=mode=0:parity=-1:deint=interlaced,"
     fi
 }
 
@@ -132,7 +132,7 @@ SPAN_H=$((SRC_H * SCALE))
 echo "=== Live-Action 16:9 Upscaler: native → 1080p ==="
 echo "Input:    $INPUT"
 echo "Output:   $OUTPUT"
-echo "Model:    SPAN 2xNomosUni_span_multijpg (2x, live-action, PyTorch/ROCm fp16)"
+echo "Model:    SPAN $(basename "${SPAN_MODEL%.*}") (2x, live-action, PyTorch/ROCm fp16)"
 echo "Pipeline: ${SRC_W}x${SRC_H} → 2x → ${SPAN_W}x${SPAN_H} → lanczos → ${OUT_W}x${OUT_H} (raw pipe, VFR timestamps kept)"
 echo "Chunk:    ${CHUNK_MIN} minutes"
 echo "Denoise:  ${DENOISE}"

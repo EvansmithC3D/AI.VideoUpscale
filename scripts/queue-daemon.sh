@@ -21,7 +21,7 @@
 
 QUEUE_FILE="$(dirname "$(realpath "$0")")/../queue.txt"
 MEDIA_DIR="/mnt/jellyfin-movies"
-SHOWS_DIR="/mnt/jellyfin-shows"   # NFS mountpoint; empty until mounted, so the scan is a no-op until then
+SHOWS_DIRS=("/mnt/jellyfin-shows" "/mnt/jellyfin-tv")   # NFS mountpoint; empty until mounted, so the scan is a no-op until then
 LOG_DIR="/home/evanna"
 SCRIPTS_DIR="$(dirname "$(realpath "$0")")"
 SCAN_INTERVAL=120   # seconds between idle scans
@@ -325,7 +325,7 @@ scan_new_files() {
 
         # Type is per-series: the first episode decides, the rest hit the cache.
         local series ep_type
-        series="${mkv#"$SHOWS_DIR"/}"
+        series="${mkv#/mnt/jellyfin-*/}"
         series="${series%%/*}"
         if [[ -n "${SERIES_TYPE_CACHE[$series]:-}" ]]; then
             ep_type="${SERIES_TYPE_CACHE[$series]}"
@@ -337,7 +337,7 @@ scan_new_files() {
         echo "pending|${ep_type}|1080p|$mkv" >> "$QUEUE_FILE"
         log "Queued (new episode, type=${ep_type}): $mkv"
         added=$((added + 1))
-    done < <(find "$SHOWS_DIR" -name "*.mkv" -print0 2>/dev/null | sort -z)
+    done < <(find "${SHOWS_DIRS[@]}" -name "*.mkv" -print0 2>/dev/null | sort -z)
 
     [ "$added" -gt 0 ] && log "Added $added new file(s) to queue."
 }
@@ -348,7 +348,9 @@ scan_new_files() {
 log "=== Queue daemon starting ==="
 log "Queue file : $QUEUE_FILE"
 log "Media dir  : $MEDIA_DIR"
-log "Shows dir  : $SHOWS_DIR ($(mountpoint -q "$SHOWS_DIR" && echo mounted || echo "not mounted — episodes picked up once mounted"))"
+for d in "${SHOWS_DIRS[@]}"; do
+    log "Shows dir  : $d ($(mountpoint -q "$d" && echo mounted || echo "not mounted — episodes picked up once mounted"))"
+done
 
 while true; do
     # 0. Sync with remote — picks up error→pending resets from the remote monitor agent

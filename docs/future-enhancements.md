@@ -7,7 +7,54 @@ last look, and update this file — move items that are now actionable, add date
 on what you found, and adjust triggers if they've shifted. See
 `docs/flashvsr-feasibility.md` for the tone/depth expected of a fully-evaluated item.
 
-**Last reviewed: 2026-09-26**
+**Last reviewed: 2026-12-22**
+
+---
+
+## 0. DONE 2026-12-27: live 1080p switched to `2xLiveActionV1_SPAN`
+
+Same SPAN architecture as the current model, so it is a drop-in `--model` swap at
+the same speed. Trained on video-codec compression (MPEG-4 ASP, H.264, VP9, H.265),
+chroma subsampling, uneven H/V resolution, halos and deinterlacing jaggies, with a
+consistency loss against colour/brightness shifts. It does no denoising.
+
+**The current model darkens the picture.** Measured 2026-12-22 on six 5 s clips
+(Shawshank, Casino, Dark Knight, Moneyball, Gladiator, Skyfall), raw model output:
+
+| | current `2xNomosUni_span_multijpg` | `2xLiveActionV1_SPAN` |
+|---|---|---|
+| GPU stage alone, 720x480, fp16 | 36.5 fps | 37.3 fps |
+| Mean RGB shift vs source (0-255) | -2.0 to -5.3 | -0.5 to +0.1 |
+| Error vs source after downscaling back | 2.5-4.7 | 0.6-1.4 |
+| Frame-to-frame change in static areas | 1.2-11.8x source | 0.6-4.8x source |
+
+The shift is not an fp16 effect (fp32 is identical) and it shows in finished
+library files (Casino, Moneyball, Skyfall, Shawshank: mean luma 3-5 lower).
+LiveAction flickered less on 4 of 6 clips, slightly more on Casino and Shawshank.
+It is sharper on fine repeating texture, with some false patterning on
+Shawshank's striped shirt.
+
+**Full-film test (Challengers, 2026-12-22):** 1h45m, 30.7 fps mean, tracks match the
+source. Mean luma at three points: 0.6-0.8 below the DVD, vs 6.3-7.0 below for the
+July upscale with the current model. Output is `Challengers (2024) [upscaled]
+[LiveActionV1 test].mkv`.
+
+**Owner verdict (2026-12-22):** LiveActionV1 looks better; isolated scanlining, mostly
+on teeth.
+
+**Cause of the scanlining: forced `yadif`, not the model.** All scripts run
+`yadif=...:deint=all`, which also deinterlaces progressive frames and breaks thin
+near-horizontal edges (court lines become dashes, teeth edges break up). LiveActionV1
+sharpens that damage, so it shows more than with the old model. The same model
+without `yadif` renders those frames clean.
+
+**Fix, applied 2026-12-22 to all scripts (IVTC chain excepted):** `deint=interlaced` (only frames the disc flags).
+Library survey, 87 sources, 3x15 s each: 79 have no flagged frames and no combing at
+all. No title had combing on unflagged frames. Come and See, Jeff Dunham and Frosty
+are fully flagged, so they are processed exactly as today. Sample:
+`/home/evanna/challengers-yadif-fix-21m30s.mkv`. License is
+CC-BY-NC-SA-4.0 (fine for personal use).
+**Weights:** https://openmodeldb.info/models/2x-LiveActionV1-SPAN
 
 ---
 
@@ -29,6 +76,13 @@ production-ready weights suited to DVD/MPEG-2 degradation:
 - Compressed-Domain-Aware Online VSR — https://arxiv.org/pdf/2603.07694
 - AdcVSR (diffusion-distilled, ICLR 2026) — https://mlanthology.org/iclr/2026/chen2026iclr-improved/
 
+**2026-12-22:** open weights now exist, but not for this degradation. NanoVSR (ECCV
+2026, MIT, plain convolutions, https://github.com/filippawlicki/nanovsr) is 4x only
+and trained on clean bicubic downscales, so compression noise is likely to be
+amplified. ObsSplat (Apache-2.0, https://github.com/latrixlabs/obs-splat) targets
+real footage but does only 3.9 fps at 2x from 720p on an RTX 5090, and its GPU
+backends are CUDA. Neither was run here.
+
 **Revisit trigger:** open weights for a lightweight temporal model trained on
 compressed/real-world degradations, loadable in PyTorch without CUDA-only kernels.
 
@@ -49,7 +103,11 @@ DVD sources yet.
 **Links:** https://github.com/Phhofm/models/releases and https://openmodeldb.info/
 (also scan for new Phhofm and OpenModelDB 2x releases generally each review).
 
-**Revisit trigger:** none needed — it's cheap to test on a 90 s clip any review.
+**2026-12-22: tested and rejected.** The `_real` and `_real_nn` variants ran at
+~2.5-2.8 fps on this GPU (~17-19 h per 2 h film). On Casino both added a visible
+woven pattern to flat areas and changed ~5x more than the source in static regions.
+
+**Revisit trigger:** a RealPLKSR model trained on video compression, plus a faster GPU.
 
 ---
 
@@ -89,6 +147,14 @@ a ROCm 6.4.3+ regression causes SIGSEGV on gfx1031/gfx1032 when
 bundles its own ROCm 6.2 libs and avoids this regression entirely — **never upgrade the
 torch in the `span-upscale` venv in place**; any test of TheRock wheels must happen in
 a separate, throwaway venv.
+
+**2026-12-22:** TheRock now lists gfx1031 as Build Passing / Sanity Tested / Release
+Ready, with a `device-gfx1031` pip extra; latest release is 10.2 (2026-11-18). The
+ollama SIGSEGV issue closed 2026-07-03 (fix not verified here). **Not tested, because
+the encoder is the limit.** 360-frame clips, x265 medium CRF 18 with the production
+filters: encoder alone 29.9 / 25.1 / 28.5 fps (Challengers / Casino / Shawshank) vs
+full pipe 29.9 / 24.3 / 27.2 fps, while SPAN alone does ~36 fps. A faster GPU stage
+would save almost nothing until encoding gets faster (item c or a CPU upgrade).
 
 **Links:** https://github.com/ROCm/TheRock/blob/main/RELEASES.md
 

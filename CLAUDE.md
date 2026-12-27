@@ -23,7 +23,8 @@ This server runs long-form video upscaling jobs. An agent working in this repo i
 
 | Model | Path |
 |---|---|
-| SPAN 2xNomosUni_span_multijpg (.safetensors) | `/usr/local/share/span-models/` |
+| SPAN 2xLiveActionV1_SPAN (.pth, live 1080p default) | `/home/evanna/.local/share/span-models/` |
+| SPAN 2xNomosUni_span_multijpg (.safetensors, previous default) | `/usr/local/share/span-models/` |
 | RealESRGAN x2plus / x4plus (.pth) | `/usr/local/share/realesrgan-pth/` |
 | EGVSR weights (EGVSR_iter420000.pth) | `/usr/local/share/egvsr/` |
 | EGVSR Python codes | `/usr/local/share/egvsr/codes/` |
@@ -83,7 +84,7 @@ When in doubt about a title, ask the user before starting a long job.
 ### What each script does internally
 
 **Live-action 1080p (SPAN, PyTorch/ROCm):**
-- Model: `2xNomosUni_span_multijpg` (2x SPAN, JPEG-degradation-trained — handles MPEG-2 DVD noise) via `scripts/span-upscale.py`, fp16
+- Model: `2xLiveActionV1_SPAN` (2x SPAN, trained on video-codec compression, halos and deinterlacing damage) via `scripts/span-upscale.py`, fp16. Replaced `2xNomosUni_span_multijpg` Dec 2026: same speed, without its 2–7 level darkening. Try another 2x model with `SPAN_MODEL=/path bash scripts/upscale-live-…`
 - Runs in the dedicated venv `/home/evanna/.venvs/span-upscale` (spandrel over the system ROCm torch); the shell script sets `HSA_OVERRIDE_GFX_VERSION` automatically
 - Replaced `realesrgan-x2plus` (ncnn) July 2026: ~15x faster GPU stage, fewer edge halos; an ncnn fallback (`2xNomosUni_compact_multijpg_ldl_fp32` in `/usr/local/share/realesrgan-models/`) exists if the PyTorch path breaks
 - Live 16:9: native 720×480 → 2x → 1440×960 → lanczos → **1920×1080**
@@ -120,6 +121,7 @@ When in doubt about a title, ask the user before starting a long job.
 - **Automatic resume.** Segments live in `/tmp/upscale_segments_<md5 of input path>` with a settings fingerprint; rerunning the same job (or the daemon retrying it) skips finished chunks. A settings/input change restarts cleanly
 - **No MPEG-2 deblock.** The old `spp=quality=4` was a silent no-op (ffmpeg only gives it QP tables with `-export_side_data venc_params`); tested for real it softened texture with no visible gain on SPAN, so it was removed everywhere
 - **IVTC only on uniform hard telecine.** `fieldmatch+decimate` runs only when idet finds 3:2 repeated fields *and* the packets show no soft-pulldown (33/50 ms) spacing; `decimate` re-times its output as even 23.976 and on mixed discs drops real frames and squeezes the timeline. Mixed discs get `yadif` only (see `docs/future-enhancements.md` item i). No library title has used IVTC as of Sept 2026
+- **Deinterlacing touches flagged frames only** (`yadif deint=interlaced`, Dec 2026). The old `deint=all` broke thin horizontal edges on progressive film (dashed court lines, teeth). Exception: the IVTC chain still uses `deint=all`
 - **Colour:** upscaled output is converted with the BT.709 matrix and tagged bt709 (previously SD BT.601 math, untagged)
 - **Outputs are replaced atomically** (copy to `<output>.part`, then rename)
 - `scripts/scan-timing-drift.py [--chunk S] file.mkv…` replays the old re-timing against a source's packet timestamps and reports the worst drift an old (pre-Sept-2026) upscale of it has

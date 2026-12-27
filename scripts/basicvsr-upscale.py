@@ -122,7 +122,7 @@ def extract_frames(input_mkv, start, duration, in_w, in_h, frames_dir,
                    denoise='none', telecined=False):
     """Extract scaled frames for one chunk. Returns frame count.
     Preprocessing mirrors egvsr-upscale.py: combmatch=sc (safe on MPEG-2),
-    deint=all, spp DCT-aware block cleanup, optional hqdn3d.
+    deint of flagged frames, spp DCT-aware block cleanup, optional hqdn3d.
 
     telecined: when True, fieldmatch+decimate reverse 3:2 pulldown. When False
                they are skipped — `decimate` on a non-telecined source drops
@@ -130,7 +130,9 @@ def extract_frames(input_mkv, start, duration, in_w, in_h, frames_dir,
     vf = []
     if telecined:
         vf.append('fieldmatch=order=auto:combmatch=sc')
-    vf.append('yadif=mode=0:parity=-1:deint=all')
+    # Flagged frames only: deint=all broke thin edges on progressive film (Dec 2026).
+    # The IVTC chain keeps deint=all, as before.
+    vf.append('yadif=mode=0:parity=-1:deint=' + ('all' if telecined else 'interlaced'))
     if telecined:
         vf.append('decimate')
     vf.append('spp=quality=4')

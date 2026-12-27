@@ -151,15 +151,17 @@ def extract_frames(input_mkv, start, limit, in_w, in_h, frames_dir, pts_path,
     denoise: 'none'    — no denoising (preserve film grain; best for pre-2000 film)
              'spatial' — per-frame spatial denoising only (hqdn3d luma/chroma, no temporal)
              'full'    — spatial + temporal denoising (hqdn3d with temporal smoothing)
-    deint=all ensures every frame is deinterlaced regardless of stream flags, which is
-    important for DVD sources where progressive-flagged frames can still carry combing."""
+    Only frames flagged interlaced are deinterlaced; a Dec 2026 survey of the library
+    found no combing on progressive-flagged frames (docs/future-enhancements.md item 0)."""
     vf = []
     if telecined:
         # combmatch=sc: full field-analysis only on scene changes (valid values: none/sc/full).
         # combmatch=full was too aggressive on MPEG-2 sources — block-edge patterns triggered
         # false-positive field matches → horizontal blending artifacts.
         vf.append('fieldmatch=order=auto:combmatch=sc')
-    vf.append('yadif=mode=0:parity=-1:deint=all')
+    # Flagged frames only: deint=all broke thin edges on progressive film (Dec 2026).
+    # The IVTC chain keeps deint=all, as before.
+    vf.append('yadif=mode=0:parity=-1:deint=' + ('all' if telecined else 'interlaced'))
     if telecined:
         vf.append('decimate')
     vf.append(f'trim=end={limit}')

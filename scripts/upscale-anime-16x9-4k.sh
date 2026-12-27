@@ -63,12 +63,12 @@ detect_ivtc_chain() {
             # Mixed soft/hard telecine: decimate would drop real frames and
             # re-time them (see vfr_has_soft_pulldown); deinterlace only.
             echo "Telecine: repeated fields found, but soft pulldown present — IVTC skipped" >&2
-            echo "yadif=mode=0:parity=-1:deint=all,"
+            echo "yadif=mode=0:parity=-1:deint=interlaced,"
             return
         fi
         echo "fieldmatch=order=auto:combmatch=sc,yadif=mode=0:parity=-1:deint=all,decimate,"
     else
-        echo "yadif=mode=0:parity=-1:deint=all,"
+        echo "yadif=mode=0:parity=-1:deint=interlaced,"
     fi
 }
 
