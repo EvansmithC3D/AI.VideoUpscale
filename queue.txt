@@ -158,3 +158,5 @@ done|live|1080p|/mnt/jellyfin-movies/Abduction (2011).mkv
 error|live|1080p|/mnt/jellyfin-movies/Sin City (2005).mkv
 done|anime|1080p|/mnt/jellyfin-movies/The Enforcer (1976).mkv
 done|live|1080p|/mnt/jellyfin-movies/The Hangover (2009).mkv
+done|live|1080p|/mnt/jellyfin-movies/Love Actually (2003).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Notting Hill (1999).mkv
