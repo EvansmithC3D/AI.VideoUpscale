@@ -160,3 +160,33 @@ done|anime|1080p|/mnt/jellyfin-movies/The Enforcer (1976).mkv
 done|live|1080p|/mnt/jellyfin-movies/The Hangover (2009).mkv
 done|live|1080p|/mnt/jellyfin-movies/Love Actually (2003).mkv
 done|live|1080p|/mnt/jellyfin-movies/Notting Hill (1999).mkv
+done|live|1080p|/mnt/jellyfin-movies/Angels & Demons (2009).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Because I Said So (2007).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Definitely, Maybe (2008).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Legally Blonde 2 Red, White & Blonde (2003).mkv
+pending|live|1080p|/mnt/jellyfin-movies/Mystic River (2003).mkv
+pending|live|1080p|/mnt/jellyfin-movies/The Great Wall (2016).mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E01.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E02.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E03.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E04.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E05.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E06.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E07.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E08.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E09.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E10.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E01.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E02.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E03.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E04.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E05.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E06.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/extras/Behind the scenes and extended laps.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/extras/Top Gear USA bonus episode.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E01.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E02.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E03.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E04.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E05.mkv
+pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E06.mkv
