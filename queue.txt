@@ -161,7 +161,7 @@ done|live|1080p|/mnt/jellyfin-movies/The Hangover (2009).mkv
 done|live|1080p|/mnt/jellyfin-movies/Love Actually (2003).mkv
 done|live|1080p|/mnt/jellyfin-movies/Notting Hill (1999).mkv
 done|live|1080p|/mnt/jellyfin-movies/Angels & Demons (2009).mkv
-pending|live|1080p|/mnt/jellyfin-movies/Because I Said So (2007).mkv
+done|live|1080p|/mnt/jellyfin-movies/Because I Said So (2007).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Definitely, Maybe (2008).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Legally Blonde 2 Red, White & Blonde (2003).mkv
 pending|live|1080p|/mnt/jellyfin-movies/Mystic River (2003).mkv
@@ -190,3 +190,4 @@ pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E03.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E04.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E05.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E06.mkv
+pending|live|1080p|/mnt/jellyfin-movies/Four Brothers (2005).mkv
