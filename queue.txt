@@ -174,7 +174,7 @@ done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E05.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E06.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E07.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E08.mkv
-pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E09.mkv
+done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E09.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 10/Top Gear - S10E10.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E01.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E02.mkv
