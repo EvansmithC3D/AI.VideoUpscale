@@ -182,7 +182,7 @@ done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E03.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E04.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E05.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 11/Top Gear - S11E06.mkv
-pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/extras/Behind the scenes and extended laps.mkv
+done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/extras/Behind the scenes and extended laps.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/extras/Top Gear USA bonus episode.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E01.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E02.mkv
