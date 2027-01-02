@@ -188,6 +188,6 @@ done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E01.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E02.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E03.mkv
 done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E04.mkv
-pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E05.mkv
+done|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E05.mkv
 pending|live|1080p|/mnt/jellyfin-tv/Top Gear/Season 17/Top Gear - S17E06.mkv
 pending|live|1080p|/mnt/jellyfin-movies/Four Brothers (2005).mkv
